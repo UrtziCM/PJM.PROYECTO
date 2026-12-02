@@ -96,7 +96,7 @@ public partial class @PlayerController: IInputActionCollection2, IDisposable
                     ""name"": ""Swipe"",
                     ""type"": ""Value"",
                     ""id"": ""bde3a838-6af3-486f-9e0a-229e6ed2e1e5"",
-                    ""expectedControlType"": ""Touch"",
+                    ""expectedControlType"": ""Vector2"",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true,
@@ -117,7 +117,7 @@ public partial class @PlayerController: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""c675f1ae-d39a-4c95-9e34-ada056b23df7"",
-                    ""path"": ""<Touchscreen>/position"",
+                    ""path"": ""<Touchscreen>/delta"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

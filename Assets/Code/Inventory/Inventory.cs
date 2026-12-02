@@ -7,7 +7,7 @@ public enum VehicleResourceType
 public class Inventory : MonoBehaviour
 {
     [SerializeField] List<Car> cars = new List<Car>();
-    [SerializeField] Transform[] pivots = new Transform[3];
+    [SerializeField] List<Transform> pivotsCamera = new List<Transform>();
     int currentCarIndex;
     public static Inventory inventory;
 
@@ -25,12 +25,12 @@ public class Inventory : MonoBehaviour
         if (cars.Count > 0)
         {
             cars[currentCarIndex].gameObject.SetActive(true);
-            cars[currentCarIndex].transform.position = pivots[1].position;
+            cars[currentCarIndex].transform.position = pivotsCamera[0].position;
         }
     }
-    public Transform[] GetPivots()
+    public List<Transform> GetPivots()
     {
-        return pivots;
+        return pivotsCamera;
     }
     public Transform GetCurrentCarTransform()
     {

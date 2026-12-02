@@ -5,7 +5,7 @@ public class CarElements : ScriptableObject
 {
     [SerializeField] GameObject carModel;
     RepairLabel[] repairLabels = new RepairLabel[3];
-    string carName;
+    [SerializeField]string carName;
     public RepairLabel[] GetRepairLabels()
     {
         return repairLabels;

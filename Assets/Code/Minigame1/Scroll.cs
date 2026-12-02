@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerInput))]
@@ -7,11 +8,13 @@ public class Scroll : MonoBehaviour
     [SerializeField] float swipeThreshold = 30f;
     Vector2 swipeDirection;
     bool hasSwiped = false;
-    Transform currentCarTransform;
+
+    int nextPivotTransform;
     Camera mainCamera;
     private void Awake()
     {
         mainCamera = Camera.main;
+        nextPivotTransform = 0;
     }
     public void SwipeVehicles(InputAction.CallbackContext onSwipe)
     {
@@ -20,13 +23,29 @@ public class Scroll : MonoBehaviour
             hasSwiped = true;
             swipeDirection = onSwipe.ReadValue<Vector2>();
             swipeDirection = new Vector2(swipeDirection.x, 0).normalized;
-            currentCarTransform = Inventory.inventory.GetCurrentCarTransform();
+            List<Transform> pivots = Inventory.inventory.GetPivots();
+            if (swipeDirection.x > 0)
+            {
+                nextPivotTransform = (nextPivotTransform + 1);
+            }
+            else
+            {
+                nextPivotTransform = (nextPivotTransform - 1);
+            }
+            if(nextPivotTransform < 0)
+            {
+                nextPivotTransform = 0;
+            }
+            else if(nextPivotTransform >= pivots.Count)
+            {
+                nextPivotTransform = pivots.Count - 1;
+            }
             print("Swipe a: " + swipeDirection);
         }
         else if (onSwipe.canceled)
         {
             print("Swipe released");
-            
+
         }
     }
     private void Update()
@@ -35,26 +54,22 @@ public class Scroll : MonoBehaviour
         {
             Vector3 currentPosition = Touchscreen.current.primaryTouch.position.ReadValue();
             Vector3 startPosition = Touchscreen.current.primaryTouch.startPosition.ReadValue();
+            mainCamera.TryGetComponent(out CameraMinigame1 cameraMinigame1);
             if (swipeThreshold * swipeThreshold < (currentPosition - startPosition).sqrMagnitude)
             {
-                float distance = Mathf.Abs(mainCamera.transform.position.z - currentCarTransform.position.z);
-                currentPosition.z = distance;
-                currentCarTransform.position = Vector3.MoveTowards(currentCarTransform.position,
-                    mainCamera.ScreenToWorldPoint(currentPosition) * swipeDirection, swipeSpeed * Time.deltaTime);
+                mainCamera.transform.position = Vector3.MoveTowards(mainCamera.transform.position, Inventory.inventory.GetPivots()[nextPivotTransform].position, swipeSpeed * Time.deltaTime);
             }
             if (!Touchscreen.current.primaryTouch.press.IsPressed())
             {
                 hasSwiped = false;
                 swipeDirection = Vector2.zero;
-                Transform[] pivots = Inventory.inventory.GetPivots();
-                currentCarTransform.TryGetComponent(out Car car);
-                print(car.GetCarRadius().ToString());
-                for (int i = 0; i < pivots.Length; i++)
+                List<Transform> pivots = Inventory.inventory.GetPivots();
+                for (int i = 0; i < pivots.Count; i++)
                 {
-                    float distance = (pivots[i].position - currentCarTransform.position).sqrMagnitude;
-                    if (car.GetCarRadius() * car.GetCarRadius() >= distance)
+                    Vector3 distance = mainCamera.transform.position - pivots[i].position;
+                    if (distance.sqrMagnitude < cameraMinigame1.GetRadius() * cameraMinigame1.GetRadius())
                     {
-                        currentCarTransform.position = pivots[i].position;
+                        cameraMinigame1.SwipeCamera(pivots[i], swipeSpeed);
                         break;
                     }
                 }
