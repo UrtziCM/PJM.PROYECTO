@@ -27,12 +27,14 @@ public class Scroll : MonoBehaviour
             if (swipeDirection.x > 0)
             {
                 nextPivotTransform = (nextPivotTransform + 1);
+                
             }
             else
             {
                 nextPivotTransform = (nextPivotTransform - 1);
             }
-            if(nextPivotTransform < 0)
+            Inventory.inventory.ChangeCurrentCar(nextPivotTransform);
+            if (nextPivotTransform < 0)
             {
                 nextPivotTransform = 0;
             }
@@ -69,7 +71,7 @@ public class Scroll : MonoBehaviour
                     Vector3 distance = mainCamera.transform.position - pivots[i].position;
                     if (distance.sqrMagnitude < cameraMinigame1.GetRadius() * cameraMinigame1.GetRadius())
                     {
-                        cameraMinigame1.SwipeCamera(pivots[i], swipeSpeed);
+                        cameraMinigame1.SwipeCamera(pivots[i]);
                         break;
                     }
                 }
