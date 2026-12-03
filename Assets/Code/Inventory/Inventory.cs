@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 public enum VehicleResourceType
 {
@@ -11,6 +12,7 @@ public class Inventory : MonoBehaviour
     [SerializeField] Transform pivotVehiclePrefab;
     [SerializeField] List<Transform> pivotsCamera = new List<Transform>();
     [SerializeField] List<Transform> pivotsVehicles = new List<Transform>();
+    [SerializeField] TMP_Text[] labelsText = new TMP_Text[3];
     int currentCarIndex;
     public static Inventory inventory;
 
@@ -24,11 +26,24 @@ public class Inventory : MonoBehaviour
         {
             Destroy(this.gameObject);
         }
+       
+    }
+    private void Start()
+    {
         currentCarIndex = 0;
         if (cars.Count > 0)
         {
             cars[currentCarIndex].gameObject.SetActive(true);
             cars[currentCarIndex].transform.position = pivotsVehicles[0].position;
+            SetLabelsText();
+        }
+    }
+    void SetLabelsText()
+    {
+        for(int i = 0; i < labelsText.Length; i++)
+        {
+            labelsText[i].text = "Resource: " + cars[currentCarIndex].GetRepairLabels()[i].GetLabelElements().repairResourceType.ToString()
+                + " RepairCost: " + cars[currentCarIndex].GetRepairLabels()[i].GetLabelElements().repairCost.ToString();
         }
     }
     public List<Transform> GetPivots()
@@ -47,6 +62,7 @@ public class Inventory : MonoBehaviour
         }
         currentCarIndex = index;
         cars[currentCarIndex].gameObject.SetActive(true);
+        SetLabelsText();
     }   
     public void AddCar(Car car)
     {

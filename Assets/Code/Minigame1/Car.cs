@@ -5,7 +5,7 @@ public class Car : MonoBehaviour
     [SerializeField] CarElements carElements;
     [SerializeField] RepairLabel[] labels;
     float carRadius = 9.1f;
-    private void Start()
+    private void Awake()
     {
         RepairLabel[] repairLabels = carElements.GetRepairLabels();
         Label[] transformLabels = transform.GetComponentsInChildren<Label>();
@@ -24,5 +24,9 @@ public class Car : MonoBehaviour
     public float GetCarRadius()
     {
         return carRadius;
+    }
+    public RepairLabel[] GetRepairLabels()
+    {
+        return labels;
     }
 }
