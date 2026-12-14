@@ -3,7 +3,7 @@ using UnityEngine.UI;
 public struct LabelElements 
 {
     public VehicleResourceType repairResourceType;
-    public float repairCost;
+    public int repairCost;
 }
 [CreateAssetMenu(fileName = "RepairLabel", menuName = "Scriptable Objects/RepairLabel")]
 public class RepairLabel : ScriptableObject
@@ -14,7 +14,7 @@ public class RepairLabel : ScriptableObject
     {
         return labelElements;
     }
-    public void SetLabelElements(VehicleResourceType _vehicleResourceType, float _repairCost)
+    public void SetLabelElements(VehicleResourceType _vehicleResourceType, int _repairCost)
     {
         labelElements.repairResourceType = _vehicleResourceType;
         labelElements.repairCost = _repairCost;

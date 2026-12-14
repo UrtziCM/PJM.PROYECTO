@@ -4,7 +4,7 @@ public class Label : MonoBehaviour
 {
     RepairLabel repairLabel;
     [SerializeField] VehicleResourceType vehicleResourceType;
-    [SerializeField] float repairCost;
+    [SerializeField] int repairCost;
 
     private void Awake()
     {

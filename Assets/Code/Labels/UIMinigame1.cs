@@ -32,6 +32,7 @@ public class UIMinigame1 : MonoBehaviour
         {
             if (button.GetButtonResourceType() == repairLabels[i].GetLabelElements().repairResourceType)
             {
+                inventory.ChangeAmountOfResource(button.GetButtonResourceType(), -repairLabels[i].GetLabelElements().repairCost);
                 print("Aumentamos repair" + repairLabels[i].GetLabelElements().repairResourceType.ToString());
             }
         }

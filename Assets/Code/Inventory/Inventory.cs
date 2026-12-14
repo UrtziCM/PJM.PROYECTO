@@ -1,9 +1,16 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 public enum VehicleResourceType
 {
     Electric, Gum, Metal
+}
+[Serializable]
+public class Resource
+{
+    [SerializeField] public VehicleResourceType vehicleResource;
+    [SerializeField] public int amount;
 }
 public class Inventory : MonoBehaviour
 {
@@ -12,9 +19,13 @@ public class Inventory : MonoBehaviour
     [SerializeField] Transform pivotVehiclePrefab;
     [SerializeField] List<Transform> pivotsCamera = new List<Transform>();
     [SerializeField] List<Transform> pivotsVehicles = new List<Transform>();
+    [SerializeField] List<Resource> resources = new List<Resource>();
     [SerializeField] TMP_Text[] labelsText = new TMP_Text[3];
+    [SerializeField] TMP_Text[] resourcesText = new TMP_Text[3];
     int currentCarIndex;
     public static Inventory inventory;
+
+
 
     private void Awake()
     {
@@ -22,11 +33,11 @@ public class Inventory : MonoBehaviour
         {
             inventory = this;
         }
-        else 
+        else
         {
             Destroy(this.gameObject);
         }
-       
+
     }
     private void Start()
     {
@@ -37,13 +48,33 @@ public class Inventory : MonoBehaviour
             cars[currentCarIndex].transform.position = pivotsVehicles[0].position;
             SetLabelsText();
         }
+        SetResourcesText();
     }
     void SetLabelsText()
     {
-        for(int i = 0; i < labelsText.Length; i++)
+        for (int i = 0; i < labelsText.Length; i++)
         {
             labelsText[i].text = "Resource: " + cars[currentCarIndex].GetRepairLabels()[i].GetLabelElements().repairResourceType.ToString()
                 + " RepairCost: " + cars[currentCarIndex].GetRepairLabels()[i].GetLabelElements().repairCost.ToString();
+        }
+    }
+    void SetResourcesText()
+    {
+        for (int i = 0; i < resourcesText.Length; i++)
+        {
+            resourcesText[i].text = resources[i].vehicleResource.ToString() + " : " + resources[i].amount.ToString();
+        }
+    }
+    public void ChangeAmountOfResource(VehicleResourceType resourceType, int amountToChange)
+    {
+        for (int i = 0; i < resources.Count; i++)
+        {
+            if (resources[i].vehicleResource == resourceType && resources[i].amount >= Mathf.Abs(amountToChange))
+            {
+                resources[i].amount += amountToChange;
+                SetResourcesText();
+                break;
+            }
         }
     }
     public List<Transform> GetPivots()
@@ -63,7 +94,7 @@ public class Inventory : MonoBehaviour
         currentCarIndex = index;
         cars[currentCarIndex].gameObject.SetActive(true);
         SetLabelsText();
-    }   
+    }
     public void AddCar(Car car)
     {
         cars.Add(car);
