@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "44620621487",
+    "project_id": "pjm-carcargo",
+    "storage_bucket": "pjm-carcargo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:44620621487:android:f8b8dee510fa6b19dd165a",
+        "android_client_info": {
+          "package_name": "com.euneiz.pjm.carcargo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "44620621487-nm0n1ohl7qtjvsr4u351i37nc4abjosd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.euneiz.pjm.carcargo",
+            "certificate_hash": "fef66f7aea3d07aaa22b6724a3f567c0f321ba54"
+          }
+        },
+        {
+          "client_id": "44620621487-3hi92off4fso55oc94jtu0vb4tn99tk5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": ""
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "44620621487-3hi92off4fso55oc94jtu0vb4tn99tk5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
