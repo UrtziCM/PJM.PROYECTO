@@ -138,6 +138,6 @@ crashlytics-build.properties
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 # SECRET API KEYS (NOT FOR THE PUBLIC TO SEE :D)
-/[Aa]ssets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml
-/[Aa]ssets/StreamingAssets/google-services-desktop.json
-/[Aa]ssets/google-services.json
+Assets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml
+Assets/StreamingAssets/google-services-desktop.json
+Assets/google-services.json
