@@ -4,10 +4,11 @@ using UnityEngine.UI;
 using Firebase;
 using Firebase.Auth;
 using TMPro; 
+using System.Threading.Tasks;
 
 public class GoogleAuthManager : MonoBehaviour
 {
-    // Singleton básico para garantizar que no haya duplicados y el GameObject permanezca activo
+    // Singleton básico
     public static GoogleAuthManager Instance { get; private set; }
 
     [Header("Configuración Google (OAuth 2.0)")]
@@ -30,6 +31,7 @@ public class GoogleAuthManager : MonoBehaviour
 
     private void Awake()
     {
+        //Singleton type shi
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -57,34 +59,56 @@ public class GoogleAuthManager : MonoBehaviour
         ActualizarEstado("Inicializando Firebase...");
         LimpiarDatosUsuarioUI();
 
-        var dependencyStatus = await FirebaseApp.CheckAndFixDependenciesAsync();
-        if (dependencyStatus == DependencyStatus.Available)
+        try
         {
-            auth = FirebaseAuth.DefaultInstance;
-            isFirebaseReady = true;
+            Debug.Log("[Auth] Comprobando dependencias...");
+            var tarea = FirebaseApp.CheckAndFixDependenciesAsync();
+            var timeout = Task.Delay(15000);
+            var completada = await Task.WhenAny(tarea, timeout);
 
-            if (auth.CurrentUser != null)
+            if (completada == timeout)
             {
-                currentUser = auth.CurrentUser;
-                ActualizarEstado("Sesión previa recuperada.");
-                ActualizarDatosUsuarioUI(currentUser);
+                ActualizarEstado("Tiempo agotado al inicializar Firebase.");
+                Debug.LogError("[Auth] CheckAndFixDependenciesAsync no respondió en 15 s.");
+                return;
+            }
+
+            var dependencyStatus = await tarea;
+            Debug.Log($"[Auth] Estado de dependencias: {dependencyStatus}");
+
+            if (dependencyStatus == DependencyStatus.Available)
+            {
+                auth = FirebaseAuth.DefaultInstance;
+                isFirebaseReady = true;
+
+                if (auth.CurrentUser != null)
+                {
+                    currentUser = auth.CurrentUser;
+                    ActualizarEstado("Sesión previa recuperada.");
+                    ActualizarDatosUsuarioUI(currentUser);
+                }
+                else
+                {
+                    ActualizarEstado("Firebase listo. Elige un método de acceso.");
+                }
+
+                SetButtonsInteractable(true);
             }
             else
             {
-                ActualizarEstado("Firebase listo. Elige un método de acceso.");
+                ActualizarEstado($"Error de dependencias Firebase: {dependencyStatus}");
+                Debug.LogError($"[Auth] Error de dependencias: {dependencyStatus}");
             }
-
-            SetButtonsInteractable(true);
         }
-        else
+        catch (Exception ex)
         {
-            ActualizarEstado($"Error de dependencias Firebase: {dependencyStatus}");
-            Debug.LogError($"[Auth] Error de dependencias: {dependencyStatus}");
+            ActualizarEstado($"Error al inicializar Firebase: {ex.Message}");
+            Debug.LogError($"[Auth] Excepción en Start: {ex}");
         }
     }
 
 
-    // 1. ACCESO ANÓNIMO
+    // ACCESO ANÓNIMO
     public async void OnClickAccesoAnonimo()
     {
         if (!PuedeIniciarOperacion()) return;
@@ -95,12 +119,13 @@ public class GoogleAuthManager : MonoBehaviour
             return;
         }
 
+        //TOCAS BOTON Y TE BLOQUEA EL RESTO DE BOTONES HASTA QUE ESTE LISTO 
         BloquearOperacion("Iniciando sesión anónima...");
 
         try
         {
             AuthResult result = await auth.SignInAnonymouslyAsync();
-            currentUser = auth.CurrentUser ?? result.User;
+            currentUser = auth.CurrentUser ?? result.User;  // SI AUTH.CURRENTUSER ES NULL, CUREENTEUSER = RESULT.USER
 
             ActualizarEstado("Acceso anónimo completado.");
             ActualizarDatosUsuarioUI(currentUser);
@@ -118,7 +143,7 @@ public class GoogleAuthManager : MonoBehaviour
     }
 
 
-    // 2. ACCESO CON GOOGLE (PUENTE NATIVO ANDROID)
+    // ACCESO CON GOOGLE (PUENTE NATIVO ANDROID)
     public void OnClickAccesoGoogle()
     {
         if (!PuedeIniciarOperacion()) return;
@@ -162,22 +187,27 @@ public class GoogleAuthManager : MonoBehaviour
     }
 
 
-    // 3. CIERRE DE SESIÓN Y LIMPIEZA DE CREDENCIALES
+    // CIERRE DE SESIÓN Y LIMPIEZA DE CREDENCIALES
     public void OnClickCerrarSesion()
     {
         if (!PuedeIniciarOperacion()) return;
 
         BloquearOperacion("Cerrando sesión...");
 
-        // 1. Cerrar sesión en Firebase y vaciar datos locales inmediatamente
-        if (auth != null && auth.CurrentUser != null)
+        try
         {
-            auth.SignOut();
+            if (auth != null && auth.CurrentUser != null)
+                auth.SignOut();
         }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[Auth] Error en SignOut: {ex}");
+        }
+
         currentUser = null;
         LimpiarDatosUsuarioUI();
 
-        // 2. En Android, limpiar el estado de Credential Manager antes de permitir otro login
+        // En Android, limpiar el estado de Credential Manager antes de permitir otro login
 #if UNITY_ANDROID && !UNITY_EDITOR
         try
         {
@@ -203,7 +233,7 @@ public class GoogleAuthManager : MonoBehaviour
 #endif
     }
 
-    // 4. CALLBACKS NATIVOS (UnitySendMessage -> GoogleAuthManager)
+    // CALLBACKS NATIVOS (UnitySendMessage -> GoogleAuthManager)
 
     /// Recibe el ID Token desde Kotlin y lo intercambia por una credencial de Firebase.
     /// No guarda ni imprime el token por seguridad.
@@ -278,7 +308,7 @@ public class GoogleAuthManager : MonoBehaviour
     }
 
 
-    // 5. UTILIDADES Y GESTIÓN DE UI
+    // UTILIDADES Y GESTIÓN DE UI
     private bool PuedeIniciarOperacion()
     {
         if (!isFirebaseReady || auth == null)
