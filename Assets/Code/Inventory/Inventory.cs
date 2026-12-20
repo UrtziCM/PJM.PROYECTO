@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -39,7 +40,7 @@ public class Inventory : MonoBehaviour
         }
 
     }
-    private void Start()
+    private IEnumerator Start()
     {
         currentCarIndex = 0;
         if (cars.Count > 0)
@@ -49,6 +50,10 @@ public class Inventory : MonoBehaviour
             SetLabelsText();
         }
         SetResourcesText();
+        yield return new WaitUntil(() => { return FirebaseManager.instance.data != null; } );
+        resources[0].amount = (int)FirebaseManager.instance.data.Electronics;
+        resources[1].amount = (int)FirebaseManager.instance.data.Rubber;
+        resources[2].amount = (int)FirebaseManager.instance.data.Metal;
     }
     void SetLabelsText()
     {
