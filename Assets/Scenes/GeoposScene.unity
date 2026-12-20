@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 205943880}
   - component: {fileID: 205943879}
   - component: {fileID: 205943882}
+  - component: {fileID: 205943883}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -205,13 +206,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 205943878}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.13917309, y: 0, z: 0, w: 0.9902681}
-  m_LocalPosition: {x: 0, y: 5.5, z: -9}
+  m_LocalRotation: {x: 0.26723817, y: -3.959534e-18, z: 7.8334154e-19, w: 0.9636305}
+  m_LocalPosition: {x: 0, y: 12.27, z: -12.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1686922393}
-  m_LocalEulerAnglesHint: {x: 16, y: 0, z: 0}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 31, y: 0, z: 0}
 --- !u!114 &205943882
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256,6 +257,29 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &205943883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205943878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a88f8c33edafa10429429e18d26a533a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraController
+  target: {fileID: 1686922393}
+  targetOffset: {x: 0, y: 1.2, z: 0}
+  rotationSpeed: 0.25
+  rotationSmoothTime: 0.08
+  minDistance: 29.1
+  maxDistance: 73.2
+  minPitchAngle: 25
+  maxPitchAngle: 55
+  pinchZoomSpeed: 0.02
+  mouseScrollSpeed: 5
+  zoomSmoothTime: 0.1
 --- !u!1 &1021533712
 GameObject:
   m_ObjectHideFlags: 0
@@ -434,12 +458,12 @@ MonoBehaviour:
   _ionAssetID: 1
   _ionAccessToken: 
   _ionServer: {fileID: 11400000, guid: 0bd546946f5090f4d8d8fa3e03e368d9, type: 2}
-  _maximumScreenSpaceError: 16
-  _preloadAncestors: 1
-  _preloadSiblings: 1
+  _maximumScreenSpaceError: 256
+  _preloadAncestors: 0
+  _preloadSiblings: 0
   _forbidHoles: 0
   _maximumSimultaneousTileLoads: 2
-  _maximumCachedBytes: 536870912
+  _maximumCachedBytes: 134217728
   _loadingDescendantLimit: 0
   _enableFrustumCulling: 1
   _enableFogCulling: 1
@@ -472,7 +496,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: CesiumForUnity::CesiumForUnity.CesiumIonRasterOverlay
   _materialKey: 0
   _showCreditsOnScreen: 0
-  _maximumScreenSpaceError: 2
+  _maximumScreenSpaceError: 32
   _maximumTextureSize: 2048
   _maximumSimultaneousTileLoads: 20
   _subTileCacheBytes: 16777216
@@ -489,7 +513,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1559151251}
-  - component: {fileID: 1559151250}
   m_Layer: 0
   m_Name: LocationUpdater
   m_TagString: Untagged
@@ -497,22 +520,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1559151250
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1559151249}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2078e81b03f6acb4dacdcd901e7137df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LocationUpdaterPhase2
-  csg: {fileID: 1592021308}
-  desiredAccuracyInMeters: 5
-  updateDistanceInMeters: 5
-  geoposTimeoutTime: 10
 --- !u!4 &1559151251
 Transform:
   m_ObjectHideFlags: 0
@@ -597,6 +604,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1514111870}
+  - {fileID: 1686922393}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1686922389
@@ -611,6 +619,7 @@ GameObject:
   - component: {fileID: 1686922392}
   - component: {fileID: 1686922391}
   - component: {fileID: 1686922390}
+  - component: {fileID: 1686922394}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -706,14 +715,49 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1686922389}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.5, z: 0}
+  m_LocalRotation: {x: 1.3877788e-17, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.2014214e-10, y: 3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 205943881}
-  m_Father: {fileID: 0}
+  m_Children: []
+  m_Father: {fileID: 1592021309}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1686922394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686922389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74f14e1eb550b9a4fb6c0a2f0456845b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CesiumForUnity::CesiumForUnity.CesiumGlobeAnchor
+  _adjustOrientationForGlobeWhenMoving: 1
+  _detectTransformChanges: 1
+  _localToGlobeFixedMatrix:
+    c0:
+      x: 0.0460673639471658
+      y: 0.9989383354236434
+      z: 0
+      w: 0
+    c1:
+      x: 0.7322158146791015
+      y: -0.03376710175847587
+      z: 0.6802350943406644
+      w: 0
+    c2:
+      x: -0.6795129128374083
+      y: 0.03133663766062605
+      z: 0.7329940084525572
+      w: 0
+    c3:
+      x: 4677836.720233846
+      y: -215724.63387846557
+      z: 4316660.391278844
+      w: 1
+  _localToGlobeFixedMatrixIsValid: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -721,4 +765,4 @@ SceneRoots:
   - {fileID: 1021533714}
   - {fileID: 1592021309}
   - {fileID: 1559151251}
-  - {fileID: 1686922393}
+  - {fileID: 205943881}
