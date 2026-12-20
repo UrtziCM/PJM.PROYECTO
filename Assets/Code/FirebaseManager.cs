@@ -98,9 +98,9 @@ public class FirebaseManager : MonoBehaviour
                 ? "INVALID_USERNAME" // si el username es "" o null
                 : auth.CurrentUser.DisplayName,
                 Prestige = 0L, // L porque long
-                Metal = 10L,
-                Rubber = 10L,
-                Electronics = 10L
+                Metal = 100L,
+                Rubber = 100L,
+                Electronics = 100L
             };
             await docRef.SetAsync(newPlayer);
             return newPlayer;
