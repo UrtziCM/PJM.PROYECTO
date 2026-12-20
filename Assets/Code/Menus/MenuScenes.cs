@@ -7,6 +7,7 @@ public class MenuScenes : MonoBehaviour
     [SerializeField] string button1Name;
     [SerializeField] string button2Name;
     [SerializeField] string button3Name;
+    [SerializeField] string button4Name;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,6 +51,15 @@ public class MenuScenes : MonoBehaviour
                 return;
             }
             SceneManager.LoadScene(button3Name);
+        }
+        else if (nameButton == "Minijuego4")
+        {
+            if (button4Name.Length == 0)
+            {
+                Debug.Log("Minijuego4Press");
+                return;
+            }
+            SceneManager.LoadScene(button4Name);
         }
     }
 }
