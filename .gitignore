@@ -122,6 +122,7 @@ crashlytics-build.properties
 /[Aa]ssets/Resources/PerformanceTestRunInfo.json.meta
 /[Aa]ssets/Resources/PerformanceTestRunSettings.json
 /[Aa]ssets/Resources/PerformanceTestRunSettings.json.meta
+
 /[Aa]ssets/InitTestScene*.unity
 /[Aa]ssets/InitTestScene*.unity.meta
 
@@ -136,3 +137,7 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+# SECRET API KEYS (NOT FOR THE PUBLIC TO SEE :D)
+Assets/Plugins/Android/FirebaseApp.androidlib/res/values/google-services.xml
+Assets/StreamingAssets/google-services-desktop.json
+Assets/google-services.json
