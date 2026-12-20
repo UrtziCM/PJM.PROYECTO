@@ -1,13 +1,14 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class UIMinigame1 : MonoBehaviour
 {
-    MenuButton[] labels;
+    LabelButton[] labels;
     Inventory inventory;
-    
+    [SerializeField] int segments = 4;
     private void Awake()
     {
-        labels = GetComponentsInChildren<MenuButton>();
+        labels = GetComponentsInChildren<LabelButton>();
         for (int i = 0; i < labels.Length; i++)
         {
             labels[i].OnClicked += Repair;
@@ -24,17 +25,40 @@ public class UIMinigame1 : MonoBehaviour
             labels[i].OnClicked -= Repair;
         }
     }
-    void Repair(MenuButton button)
+    void Repair(LabelButton button)
     {
         RepairLabel[] repairLabels = inventory.GetCurrentCarTransform().gameObject.GetComponent<Car>().GetRepairLabels();
         
         for (int i = 0; i < labels.Length; i++)
         {
-            if (button.GetButtonResourceType() == repairLabels[i].GetLabelElements().repairResourceType)
+            if (button.GetButtonResourceType() == repairLabels[i].GetLabelElements().repairResourceType && !button.isTheBarFull())
             {
                 inventory.ChangeAmountOfResource(button.GetButtonResourceType(), -repairLabels[i].GetLabelElements().repairCost);
+                float value = repairLabels[i].GetLabelElements().repairCost / (repairLabels[i].GetLabelElements().repairCost * (float)segments);
+                button.SetRepairBarValue(value);
                 print("Aumentamos repair" + repairLabels[i].GetLabelElements().repairResourceType.ToString());
+                break;
             }
+        }
+    }
+    bool AllLabelAreRepaired()
+    {
+        int totalLabels = labels.Length;
+        int label = 0;
+        for (int i = 0; i < labels.Length; i++)
+        {
+            if (labels[i].isTheBarFull())
+            {
+                label++;
+            }
+        }
+        if (label == totalLabels)
+        {
+            return true;
+        }
+        else 
+        {
+            return false;
         }
     }
 }

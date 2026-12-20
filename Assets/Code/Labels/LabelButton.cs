@@ -2,11 +2,12 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MenuButton : MonoBehaviour
+public class LabelButton : MonoBehaviour
 {
-    public delegate void ClickAction(MenuButton button);
+    public delegate void ClickAction(LabelButton button);
     public event ClickAction OnClicked;
     [SerializeField] VehicleResourceType buttonResourceType;
+    [SerializeField] Image repairBar;
     public void OnClick()
     {
         if (OnClicked != null)
@@ -17,5 +18,14 @@ public class MenuButton : MonoBehaviour
     public VehicleResourceType GetButtonResourceType()
     {
         return buttonResourceType;
+    }
+    public void SetRepairBarValue(float amountToRepair)
+    {
+        print("Amount: " + amountToRepair);
+        repairBar.fillAmount += amountToRepair;
+    }
+    public bool isTheBarFull()
+    {
+        return repairBar.fillAmount >= 1;
     }
 }
