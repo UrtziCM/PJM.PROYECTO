@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 848409ee8ba454f42a5ddff137688a27, type: 3}
   m_Name: ReferenceImageLibrary
   m_EditorClassIdentifier: Unity.XR.ARSubsystems::UnityEngine.XR.ARSubsystems.XRReferenceImageLibrary
-  m_GuidLow: 4960728359312966588
-  m_GuidHigh: 13781595207776126868
+  m_GuidLow: 4659998486628235410
+  m_GuidHigh: 17086284496278622601
   m_DataStore:
     m_Storage: []
   m_Images:
   - m_SerializedGuid:
-      m_GuidLow: 5717987359916804299
-      m_GuidHigh: 15666534024438532507
+      m_GuidLow: 5144713383540903046
+      m_GuidHigh: 426891664832725920
     m_SerializedTextureGuid:
-      m_GuidLow: 11652003816695191710
-      m_GuidHigh: 14122210172749677449
-    m_Size: {x: 0, y: 0}
+      m_GuidLow: 12764481779858163455
+      m_GuidHigh: 18176500923810649753
+    m_Size: {x: 1, y: 0.5811138}
     m_SpecifySize: 0
-    m_Name: unitylogowhiteonblack
+    m_Name: RoadTrack
     m_Texture: {fileID: 0}

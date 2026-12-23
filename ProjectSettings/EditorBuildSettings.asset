@@ -9,7 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/GeoposScene.unity
     guid: d849007d9c4b3974aafc072fb6f40cb4
   m_configObjects:
+    UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: e8f9e4542b66dfb46ada95fbb44df8b1, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: cc5bc1afe7e4ff1458aead15e6777485, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 1e27a228690883047af842ddb4d95821, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1da1b9e4a5cb3ae4cac1782d549fe81a, type: 2}
   m_UseUCBPForAssetBundles: 0
