@@ -19,6 +19,10 @@ public class LabelButton : MonoBehaviour
     {
         return buttonResourceType;
     }
+    public Image GetRepairBar()
+    {
+        return repairBar;
+    }
     public void SetRepairBarValue(float amountToRepair)
     {
         print("Amount: " + amountToRepair);

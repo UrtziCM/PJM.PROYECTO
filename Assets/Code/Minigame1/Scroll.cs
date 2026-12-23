@@ -18,37 +18,32 @@ public class Scroll : MonoBehaviour
     }
     public void SwipeVehicles(InputAction.CallbackContext onSwipe)
     {
-        if (onSwipe.performed)
-        {
-            hasSwiped = true;
-            swipeDirection = onSwipe.ReadValue<Vector2>();
-            swipeDirection = new Vector2(swipeDirection.x, 0).normalized;
-            List<Transform> pivots = Inventory.inventory.GetPivots();
-            if (swipeDirection.x > 0)
-            {
-                nextPivotTransform = (nextPivotTransform + 1);
-                
-            }
-            else
-            {
-                nextPivotTransform = (nextPivotTransform - 1);
-            }
-            Inventory.inventory.ChangeCurrentCar(nextPivotTransform);
-            if (nextPivotTransform < 0)
-            {
-                nextPivotTransform = 0;
-            }
-            else if(nextPivotTransform >= pivots.Count)
-            {
-                nextPivotTransform = pivots.Count - 1;
-            }
-            print("Swipe a: " + swipeDirection);
-        }
-        else if (onSwipe.canceled)
-        {
-            print("Swipe released");
+        if (!onSwipe.performed)
+            return;
 
+        swipeDirection = onSwipe.ReadValue<Vector2>();
+
+        List<Transform> pivots = Inventory.inventory.GetPivots();
+
+        if (pivots.Count == 0)
+            return;
+
+        if (swipeDirection.x > 0)
+        {
+            nextPivotTransform++;
         }
+        else
+        {
+            nextPivotTransform--;
+        }
+
+        nextPivotTransform = Mathf.Clamp( nextPivotTransform, 0, pivots.Count - 1);
+
+        Inventory.inventory.ChangeCurrentCar(nextPivotTransform);
+
+        hasSwiped = true;
+
+        print("Swipe a: " + swipeDirection);
     }
     private void Update()
     {

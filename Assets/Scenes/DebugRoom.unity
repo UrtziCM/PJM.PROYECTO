@@ -252,6 +252,7 @@ MonoBehaviour:
   - {fileID: 1265558947}
   - {fileID: 935379089}
   - {fileID: 1862669974}
+  minigame1: {fileID: 1310976907}
 --- !u!1 &231040425
 GameObject:
   m_ObjectHideFlags: 0

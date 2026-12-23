@@ -4,7 +4,6 @@ using UnityEngine;
 public class UIMinigame1 : MonoBehaviour
 {
     LabelButton[] labels;
-    Inventory inventory;
     [SerializeField] int segments = 4;
     private void Awake()
     {
@@ -14,10 +13,6 @@ public class UIMinigame1 : MonoBehaviour
             labels[i].OnClicked += Repair;
         }
     }
-    private void Start()
-    {
-        inventory = Inventory.inventory;
-    }
     private void OnDisable()
     {
         for (int i = 0; i < labels.Length; i++)
@@ -25,18 +20,44 @@ public class UIMinigame1 : MonoBehaviour
             labels[i].OnClicked -= Repair;
         }
     }
-    void Repair(LabelButton button)
+    public void SetRepairSuccesfullyBarPoints()
     {
-        RepairLabel[] repairLabels = inventory.GetCurrentCarTransform().gameObject.GetComponent<Car>().GetRepairLabels();
-        
+        Car currentCar = Inventory.inventory.GetCurrentCarTransform()
+         .GetComponent<Car>();
+
         for (int i = 0; i < labels.Length; i++)
         {
-            if (button.GetButtonResourceType() == repairLabels[i].GetLabelElements().repairResourceType && !button.isTheBarFull())
+            labels[i].GetRepairBar().fillAmount =
+                currentCar.GetRepairProgress(i);
+        }
+    }
+    void Repair(LabelButton button)
+    {
+        Car currentCar = Inventory.inventory.GetCurrentCarTransform()
+         .GetComponent<Car>();
+
+        RepairLabel[] repairLabels = currentCar.GetRepairLabels();
+
+        for (int i = 0; i < repairLabels.Length; i++)
+        {
+            if (button.GetButtonResourceType() ==
+                repairLabels[i].GetLabelElements().repairResourceType &&
+                !button.isTheBarFull())
             {
-                inventory.ChangeAmountOfResource(button.GetButtonResourceType(), -repairLabels[i].GetLabelElements().repairCost);
-                float value = repairLabels[i].GetLabelElements().repairCost / (repairLabels[i].GetLabelElements().repairCost * (float)segments);
-                button.SetRepairBarValue(value);
-                print("Aumentamos repair" + repairLabels[i].GetLabelElements().repairResourceType.ToString());
+                float progress = 1f / segments;
+
+                bool hasResources = Inventory.inventory.ChangeAmountOfResource(button.GetButtonResourceType(), 
+                    -repairLabels[i].GetLabelElements().repairCost );
+
+                if (!hasResources)
+                    return;
+
+                currentCar.AddRepairProgress(i, progress);
+                button.SetRepairBarValue(progress);
+
+                print("Repair: " +
+                    currentCar.GetRepairProgress(i));
+
                 break;
             }
         }
@@ -56,7 +77,7 @@ public class UIMinigame1 : MonoBehaviour
         {
             return true;
         }
-        else 
+        else
         {
             return false;
         }

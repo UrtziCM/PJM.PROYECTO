@@ -4,6 +4,7 @@ public struct LabelElements
 {
     public VehicleResourceType repairResourceType;
     public int repairCost;
+    public float repairSuccesfullyBarPoints;
 }
 [CreateAssetMenu(fileName = "RepairLabel", menuName = "Scriptable Objects/RepairLabel")]
 public class RepairLabel : ScriptableObject
@@ -18,5 +19,11 @@ public class RepairLabel : ScriptableObject
     {
         labelElements.repairResourceType = _vehicleResourceType;
         labelElements.repairCost = _repairCost;
+        labelElements.repairSuccesfullyBarPoints = 0;
+    }
+    public void SetRepairProgress(float progress)
+    {
+        labelElements.repairSuccesfullyBarPoints =
+            Mathf.Clamp01(labelElements.repairSuccesfullyBarPoints + progress);
     }
 }

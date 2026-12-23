@@ -26,7 +26,7 @@ public class Inventory : MonoBehaviour
     int currentCarIndex;
     public static Inventory inventory;
 
-
+    [SerializeField] UIMinigame1 minigame1;
 
     private void Awake()
     {
@@ -48,6 +48,7 @@ public class Inventory : MonoBehaviour
             cars[currentCarIndex].gameObject.SetActive(true);
             cars[currentCarIndex].transform.position = pivotsVehicles[0].position;
             SetLabelsText();
+            minigame1.SetRepairSuccesfullyBarPoints();
         }
         SetResourcesText();
         yield return new WaitUntil(() => { return FirebaseManager.instance.data != null; } );
@@ -70,17 +71,20 @@ public class Inventory : MonoBehaviour
             resourcesText[i].text = resources[i].vehicleResource.ToString() + " : " + resources[i].amount.ToString();
         }
     }
-    public void ChangeAmountOfResource(VehicleResourceType resourceType, int amountToChange)
+    public bool ChangeAmountOfResource(VehicleResourceType resourceType, int amountToChange)
     {
         for (int i = 0; i < resources.Count; i++)
         {
-            if (resources[i].vehicleResource == resourceType && resources[i].amount >= Mathf.Abs(amountToChange))
+            if (resources[i].vehicleResource == resourceType &&
+                resources[i].amount >= Mathf.Abs(amountToChange))
             {
                 resources[i].amount += amountToChange;
                 SetResourcesText();
-                break;
+                return true;
             }
         }
+
+        return false;
     }
     public List<Transform> GetPivots()
     {
@@ -99,6 +103,7 @@ public class Inventory : MonoBehaviour
         currentCarIndex = index;
         cars[currentCarIndex].gameObject.SetActive(true);
         SetLabelsText();
+        minigame1.SetRepairSuccesfullyBarPoints();
     }
     public void AddCar(Car car)
     {
@@ -109,6 +114,7 @@ public class Inventory : MonoBehaviour
         car.transform.position = newPivotVehicle.position;
         pivotsCamera.Add(newPivotCamera);
         pivotsVehicles.Add(newPivotVehicle);
+        minigame1.SetRepairSuccesfullyBarPoints();
     }
     public void CheckCars()
     {
