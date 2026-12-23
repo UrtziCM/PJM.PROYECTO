@@ -5,54 +5,42 @@ using Firebase;
 using Firebase.Auth;
 using Firebase.Firestore;
 using Firebase.Extensions;
+using Unity.VisualScripting;
 
 [FirestoreData]
-public class PlayerData
+public struct PlayerData
 {
-    [FirestoreProperty("username")]
-    public string Username { get; set; }
-
-    [FirestoreProperty("prestige")]
-    public long Prestige { get; set; }
+    [FirestoreProperty("electronics")]
+    public int Electronics { get; set; }
 
     [FirestoreProperty("metal")]
-    public long Metal { get; set; }
+    public int Metal { get; set; }
+
+    [FirestoreProperty("prestige")]
+    public int Prestige { get; set; }
 
     [FirestoreProperty("rubber")]
-    public long Rubber { get; set; }
+    public int Rubber { get; set; }
 
-    [FirestoreProperty("electronics")]
-    public long Electronics { get; set; }
+    [FirestoreProperty("username")]
+    public string Username { get; set; }
 }
 
 public class FirebaseManager : MonoBehaviour
 {
     private FirebaseAuth auth;
-    public FirebaseFirestore db;
-    public PlayerData data;
-    public Task<PlayerData[]> top10 => GetPlayerTopTen();
-    private const string PLAYER_COLLECTION = "players";
-    public static FirebaseManager instance { get; private set; }
+    private FirebaseFirestore db;
+    public FirebaseUser user;
+    public static bool FirebaseInitialized = false;
+    public static FirebaseManager instance;
 
-    // Método de ciclo de vida de Unity convertido a async
-    private async void Start()
+    private void Awake()
     {
-        if (instance != null)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        DontDestroyOnLoad(gameObject);
         instance = this;
-
-        await InicializarFirebaseAsync();
-        data = await LoadPlayerDataAsync();
-
     }
 
-    
-
-    public async Task InicializarFirebaseAsync()
+    // Método de ciclo de vida de Unity convertido a async
+    public async Task<FirebaseAuth> InicializarFirebaseAsync()
     {
         try
         {
@@ -72,64 +60,62 @@ public class FirebaseManager : MonoBehaviour
         {
             Debug.LogError($"Error crítico al inicializar Firebase: {ex.Message}");
         }
+        FirebaseInitialized = true;
+        return auth;
     }
 
-    public async Task<PlayerData> LoadPlayerDataAsync()
+    public async void SetPlayerData(PlayerData playerData)
     {
-        if (auth.CurrentUser == null)
-        {
-            return null;
-        }
+        if (!GoogleAuthManager.SignedIn)
+            return;
 
         string uid = auth.CurrentUser.UserId;
-        DocumentReference docRef = db.Collection(PLAYER_COLLECTION).Document(uid);
-        DocumentSnapshot snapshot = await docRef.GetSnapshotAsync();
-
-        if (snapshot.Exists)
-        {
-            PlayerData data = snapshot.ConvertTo<PlayerData>();
-            return data;
-        }
-        else
-        {
-            PlayerData newPlayer = new PlayerData
-            {
-                Username = string.IsNullOrWhiteSpace(auth.CurrentUser.DisplayName)
-                ? "INVALID_USERNAME" // si el username es "" o null
-                : auth.CurrentUser.DisplayName,
-                Prestige = 0L, // L porque long
-                Metal = 100L,
-                Rubber = 100L,
-                Electronics = 100L
-            };
-            await docRef.SetAsync(newPlayer);
-            return newPlayer;
-        }
+        DocumentReference docRef = db.Collection("players").Document(uid);
+        DocumentSnapshot ds = await docRef.GetSnapshotAsync();
+        await docRef.SetAsync(playerData);
     }
 
-    public async Task<PlayerData[]> GetPlayerTopTen()
+    public async void TryCreateUserTable(string uid)
     {
+        DocumentReference docRef = db.Collection("players").Document(uid);
+        DocumentSnapshot ds = await docRef.GetSnapshotAsync();
 
-        CollectionReference playersRef = db.Collection(PLAYER_COLLECTION);
-        Query query = playersRef.OrderByDescending("prestige").Limit(10); // el top-10
-        QuerySnapshot querySnapshot = await query.GetSnapshotAsync();
-        PlayerData[] pda = new PlayerData[10];
-        if (querySnapshot.Count > 0)
+
+        if (ds.Exists)
+            return;
+        PlayerData newPlayer = new PlayerData
         {
-            int i = 0;
-            foreach (DocumentSnapshot playerData in querySnapshot.Documents)
-            {
-                pda[i++] = playerData.ConvertTo<PlayerData>();
-            }
-        }
-        return pda;
+            Electronics = 100,
+            Metal = 100,
+            Prestige = 0,
+            Rubber = 100,
+            Username = PlayerPrefs.GetString("Username")
+        };
+        await db.Collection("players").Document(uid).SetAsync(newPlayer);
     }
 
-    public async void UpdateDataInDB()
+    public async Task<PlayerData> GetPlayerDataOnSever()
     {
         string uid = auth.CurrentUser.UserId;
-        DocumentReference docRef = db.Collection(PLAYER_COLLECTION).Document(uid);
-        await docRef.SetAsync(data);
+        DocumentReference docRef = db.Collection("players").Document(uid);
+        DocumentSnapshot ds = await docRef.GetSnapshotAsync();
+        if (ds.Exists)
+            return ds.ConvertTo<PlayerData>();
+        return new PlayerData();
+    }
+
+    public async Task<PlayerData[]> GetTop10()
+    {
+        PlayerData[] playerData = new PlayerData[10];
+        string uid = auth.CurrentUser.UserId;
+        Query query = db.Collection("players").OrderByDescending("prestige").Limit(10);
+        QuerySnapshot qa = await query.GetSnapshotAsync();
+        int i = 0;
+        foreach (var item in qa)
+        {
+            playerData[i] = item.ConvertTo<PlayerData>();
+            i++;
+        }
+        return playerData;
     }
 }
-

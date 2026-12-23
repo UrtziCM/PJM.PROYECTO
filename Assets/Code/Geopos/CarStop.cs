@@ -24,11 +24,13 @@ public class SimpleStop : MonoBehaviour
         OnStopClicked();
     }
 
-    private void OnStopClicked()
+    private async void OnStopClicked()
     {
-        FirebaseManager.instance.data.Metal += UnityEngine.Random.Range(0, 25);
-        FirebaseManager.instance.data.Rubber += UnityEngine.Random.Range(0, 25);
-        FirebaseManager.instance.data.Electronics += UnityEngine.Random.Range(0, 25);
-        FirebaseManager.instance.UpdateDataInDB();
+        PlayerData data = await FirebaseManager.instance.GetPlayerDataOnSever();
+        data.Metal += UnityEngine.Random.Range(0, 25);
+        data.Rubber += UnityEngine.Random.Range(0, 25);
+        data.Electronics += UnityEngine.Random.Range(0, 25);
+        Debug.Log(data.Electronics);
+        FirebaseManager.instance.SetPlayerData(data);
     }
 }

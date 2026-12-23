@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 public enum VehicleResourceType
@@ -40,7 +41,7 @@ public class Inventory : MonoBehaviour
         }
 
     }
-    private IEnumerator Start()
+    private async void Start()
     {
         currentCarIndex = 0;
         if (cars.Count > 0)
@@ -50,11 +51,12 @@ public class Inventory : MonoBehaviour
             SetLabelsText();
             minigame1.SetRepairSuccesfullyBarPoints();
         }
+        PlayerData pd = await FirebaseManager.instance.GetPlayerDataOnSever();
+        resources[0].amount = pd.Electronics;
+        resources[1].amount = pd.Rubber;
+        resources[2].amount = pd.Metal;
         SetResourcesText();
-        yield return new WaitUntil(() => { return FirebaseManager.instance.data != null; } );
-        resources[0].amount = (int)FirebaseManager.instance.data.Electronics;
-        resources[1].amount = (int)FirebaseManager.instance.data.Rubber;
-        resources[2].amount = (int)FirebaseManager.instance.data.Metal;
+        
     }
     void SetLabelsText()
     {

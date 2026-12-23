@@ -6,8 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/UsernameSelect.unity
+    guid: 57a20a42868adf3428bd12e4282997e6
+  - enabled: 1
     path: Assets/Scenes/GeoposScene.unity
     guid: d849007d9c4b3974aafc072fb6f40cb4
+  - enabled: 1
+    path: Assets/Scenes/DebugRoom.unity
+    guid: d5e49eb7a1b11c54dac8e1aec7b5cf16
+  - enabled: 1
+    path: Assets/Scenes/Socials.unity
+    guid: a9987a63698753e43b54cf4379f77a63
+  - enabled: 1
+    path: Assets/Scenes/ARScene.unity
+    guid: bd34316cc205079459988001fe46b475
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: e8f9e4542b66dfb46ada95fbb44df8b1, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: cc5bc1afe7e4ff1458aead15e6777485, type: 2}

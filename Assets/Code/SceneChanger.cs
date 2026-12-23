@@ -4,7 +4,7 @@ public class SceneChanger : MonoBehaviour
 {
     public void MiniJuegoGARAJE()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene("MiniJuego1");
+        UnityEngine.SceneManagement.SceneManager.LoadScene("DebugRoom");
     }
     public void MiniJuegoGPS()
     {
